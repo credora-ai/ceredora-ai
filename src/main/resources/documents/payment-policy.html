@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credora | Payment policy · PAY-03</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#263f56;background:#edf3f5;font:17px/1.58 system-ui,sans-serif}
+main{max-width:880px;margin:auto;background:white;padding:clamp(20px,6vw,68px)}
+header{border-top:5px solid #006c69;padding-top:16px}
+small,footer{font-size:0.82rem;color:#006c69;font-weight:650;letter-spacing:.04em}
+h1,h2,h3{color:#152e49;line-height:1.2}h1{font-size:2.5rem;margin:.5em 0}
+h2{border-top:1px solid #c9dade;padding-top:1em;margin-top:1.6em;font-size:1.4rem}
+h3{font-size:1.08rem;color:#006c69}header p{font-size:1.16rem;color:#006c69}
+table{width:100%;border-collapse:collapse;font-size:.94em}th,td{text-align:left;padding:.75em;vertical-align:top}
+thead{background:#152e49;color:white}tbody tr:nth-child(odd){background:#edf5f5}td:first-child{font-weight:bold}
+aside{background:#e8f4f2;padding:1em;border-left:4px solid #006c69}footer{margin-top:3em;border-top:2px solid #006c69;padding-top:1em}
+@media print{body{font-size:11pt;background:white}main{padding:0}tr,aside{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body><main>
+<header><small>CREDORA &nbsp; / &nbsp; SUPPORT OPERATIONS &nbsp; · &nbsp; PAY-03</small>
+<h1>Payment policy</h1>
+<p>How to trace a payment, confirm an installment and resolve a duplicate debit or missing refund.</p>
+<small>Version 1.0 &nbsp; · &nbsp; Effective 1 December 2026 &nbsp; · &nbsp; Fictional training policy</small></header>
+<section id="reference"><h2>01 &nbsp; Identify the payment</h2>
+<p>Confirm the customer ID and the agent’s permission to view the account. Match the payment reference, amount in SEK and transaction date. A bank statement may show a reservation before a payment is complete.</p>
+<table><thead><tr><th>Payment route</th><th>Reference to use</th></tr></thead><tbody>
+<tr><td>Wallet purchase</td><td>Match the merchant order to its authorization and capture references.</td></tr>
+<tr><td>Loan installment</td><td>Use the repayment reference and installment number on the current loan schedule.</td></tr>
+<tr><td>Wallet deposit</td><td>Use the personal top-up reference from Add money. Consult wallet policy WL-02 for funding limits.</td></tr>
+<tr><td>Early settlement</td><td>Use the active quote reference from loan policy LN-01. Verify the settlement date before taking payment.</td></tr></tbody></table>
+</section>
+<section id="status"><h2>02 &nbsp; Decide whether to retry</h2>
+<p>Check the latest payment status before recommending a second attempt. A timeout in the customer’s browser leaves the outcome unknown until the payment record has been checked.</p>
+<table><thead><tr><th>Status</th><th>Support action</th></tr></thead><tbody>
+<tr><td>Pending</td><td>Keep the original reference. If a wallet payment stays pending for more than 30 minutes, open a trace. Do not retry while it is pending.</td></tr>
+<tr><td>Successful</td><td>Confirm the receiving ledger entry. If it is missing, open an allocation case against the same reference.</td></tr>
+<tr><td>Failed</td><td>Check for an outstanding hold or a second successful attempt. When both are absent, explain the recorded reason and allow a fresh attempt.</td></tr>
+<tr><td>Reversed</td><td>Locate the linked offsetting entry. Recheck the remaining amount due before requesting payment.</td></tr></tbody></table>
+</section>
+<section id="cutoff"><h2>03 &nbsp; Apply the correct payment date</h2>
+<p>Use Stockholm local time. For a successful installment payment, compare the payment service acceptance time with the 23:59 cutoff on the effective due date. A later posting time alone does not justify a late penalty. For bank transfers, use the matched receipt timestamp rather than the time the customer created the transfer.</p>
+<aside><strong>Case PAY-314.</strong> The service accepts a 960 SEK installment at 23:57 on 15 May. The loan ledger posts it at 00:08 on 16 May. If the effective due date was 15 May, record the payment as on time and refer any incorrect penalty for correction under LN-01.</aside>
+</section>
+<section id="duplicates"><h2>04 &nbsp; Resolve a suspected duplicate</h2>
+<ol><li>Compare the merchant order ID, the amount and the two payment references. Equal amounts alone do not prove duplication.</li>
+<li>If one entry is a hold and the other is its capture, follow WL-02. A temporary hold does not qualify as a second completed debit.</li>
+<li>If both entries are successful for the same obligation, open one duplicate review with Payments Operations. Include both references and pause additional refund requests for the disputed amount.</li></ol>
+<p>For a confirmed duplicate installment, keep the first valid allocation and return the excess to the original funding source once the review is complete. Do not apply it to a future installment without the customer’s recorded agreement.</p>
+</section>
+<section id="refund"><h2>05 &nbsp; Trace a refund</h2>
+<p>A refund must link to a captured payment. Subtract completed and pending refund amounts from the original capture before approving any new credit. A canceled hold requires a release rather than a refund.</p>
+<h3>When should support escalate?</h3>
+<p>Allow three banking days from confirmed merchant submission for a wallet refund and five banking days for a refund to a debit card. Count from the next banking day. Banking days exclude weekends and Swedish bank holidays. If the expected window has passed, send the original reference, refund reference, channel and amount to Payments Operations.</p>
+<aside><strong>Case PAY-422.</strong> A merchant captured 900 SEK. Two credits of 150 SEK and 250 SEK have posted and a further 100 SEK is pending. At most 400 SEK remains available for another refund request.</aside>
+</section>
+<section id="handover"><h2>06 &nbsp; Close or escalate the case</h2>
+<p>Record the decision, the payment reference, the receiving ledger and the next review date. Give the customer a case number and a clear next action. Escalate unrecognized transactions immediately to Account Security, even while the payment is pending.</p>
+<p>Keep passwords, full card numbers, security codes and access tokens out of support notes. Use the secure inbox for evidence and request only the fields needed to identify the transaction.</p>
+</section>
+<footer>Credora &nbsp; / &nbsp; Payments Operations &nbsp; · &nbsp; Related policies LN-01 and WL-02</footer>
+</main></body></html>

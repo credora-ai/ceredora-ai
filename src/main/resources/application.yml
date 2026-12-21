@@ -1,0 +1,91 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: credora-ai
+
+  mvc:
+    async:
+      request-timeout: 180s
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: ${JWT_PUBLIC_KEY:file:${user.home}/.config/credora/public.pem}
+          audiences:
+            - credora-ai
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/credora_ai_dev}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  ai:
+    vectorstore:
+      pgvector:
+        dimensions: 768
+        distance-type: NEGATIVE_INNER_PRODUCT
+        index-type: HNSW
+        initialize-schema: false
+        schema-name: public
+        table-name: vector_store
+
+    session:
+      time-to-live: 60d
+      repository:
+        jdbc:
+          initialize-schema: never
+
+    model:
+      embedding: ollama
+
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+
+      chat:
+        model: ${credora.chat.models[0].id}
+        temperature: 0.0
+        num-ctx: 4096
+        keep-alive: 10m
+
+      embedding:
+        model: embeddinggemma-2:270m
+        keep-alive: 10m
+        truncate: false
+
+    mcp:
+      client:
+        enabled: false
+
+credora:
+  security:
+    issuer: ${JWT_ISSUER:credora-core}
+
+  chat:
+    language: Persian
+
+    system-prompt: classpath:/prompts/system.st
+
+    models:
+      - id: "qwen3:4b-instruct"
+        label: "Qwen3 4B Instruct"
+
+      - id: "qwen3:8b"
+        label: "Qwen3 8B"
+
+    mcp-base-url: ${CREDORA_MCP_BASE_URL:http://127.0.0.1:8081}
+    mcp-endpoint: /mcp
+    mcp-timeout: 15s
+
+
+logging:
+  level:
+    org.springframework.ai.model.tool: DEBUG
+    org.springframework.ai.mcp: DEBUG
+    io.modelcontextprotocol.client: DEBUG
